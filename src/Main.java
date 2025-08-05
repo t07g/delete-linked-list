@@ -1,87 +1,86 @@
-import java.util.*;
+import org.w3c.dom.Node;
 
+import java .util.*;
 public class Main {
     Node head;
-
-    // Node class (made static for easier access from main)
-    static class Node {
+    private int size;
+    Main(){
+        this.size=0;
+    }
+    class Node{
         String data;
         Node next;
 
-        Node(String data) {
-            this.data = data;
-            this.next = null;
+        Node(String data){
+            this.data=data;
+            this.next=null;
+            size++;
         }
     }
 
-    // Delete first node
-    public void deleteFirst() {
-        if (head == null) {
-            System.out.println("The list is empty");
+    public void deleteFirst(){
+        if(head == null){
+            System.out.println("the list is empty");
             return;
         }
+        size--;
         head = head.next;
     }
 
-    // Delete last node
-    public void deleteLast() {
-        if (head == null) {
-            System.out.println("The list is empty");
+    public void deleteLast(){
+        if(head== null){
+            System.out.println("the list is empty");
             return;
         }
-
-        if (head.next == null) {
-            head = null;
+        size--;
+        if(head.next==null){
+            head=null;
             return;
         }
-
         Node secondLast = head;
         Node lastNode = head.next;
-        while (lastNode.next != null) {
+        while(lastNode.next!=null){
+            secondLast =secondLast.next;
             lastNode = lastNode.next;
-            secondLast = secondLast.next;
         }
         secondLast.next = null;
     }
 
-    // Add node at end (just for testing)
-    public void add(String data) {
+    public void addLast(String data){
         Node newNode = new Node(data);
-        if (head == null) {
+        if(head == null){
             head = newNode;
             return;
         }
-
-        Node current = head;
-        while (current.next != null) {
-            current = current.next;
+        Node curr = head;
+        while (curr.next!= null){
+            curr = curr.next;
         }
-        current.next = newNode;
+        curr.next = newNode;
     }
-
-    // Print list (for checking)
-    public void printList() {
-        Node current = head;
-        while (current != null) {
-            System.out.print(current.data + " -> ");
-            current = current.next;
+    public void printscrn(){
+        Node curr = head;
+        while (curr!= null){
+            System.out.print(curr.data+"-->");
+            curr = curr.next;
         }
         System.out.println("null");
-    }
 
-    // Main method
-    public static void main(String[] args) {
+    }
+    public int getSize(){
+        return size;
+    }
+    public static void main(String[] args){
         Main list = new Main();
-
-        list.add("A");
-        list.add("B");
-        list.add("C");
-        list.printList();  // A -> B -> C -> null
-
-        list.deleteFirst();
-        list.printList();  // B -> C -> null
-
+        list.addLast("a");
+        list.addLast("b");
+        list.addLast("c");
+        list.addLast("d");
+        list.printscrn();
         list.deleteLast();
-        list.printList();  // B -> null
+
+        System.out.println(list.getSize());
+
     }
+
 }
